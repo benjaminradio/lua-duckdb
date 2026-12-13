@@ -1,4 +1,4 @@
-//! `require "duckdb_lua"` -- DuckDB for Lua and Lus, over the prebuilt libduckdb C library.
+//! `require "luaduckdb"` -- DuckDB for Lua and Lus, over the prebuilt libduckdb C library.
 
 mod conn;
 mod convert;
@@ -101,13 +101,13 @@ fn scalar(v: &Value, name: &str) -> Result<String> {
     }
 }
 
-#[mlua::lua_module(name = "duckdb_lua")]
+#[mlua::lua_module(name = "luaduckdb")]
 fn module(lua: &Lua) -> Result<Table> {
     let prelude: Table = lua
         .load(include_str!("data.lua"))
-        .set_name("=duckdb_lua/data.lua")
+        .set_name("=luaduckdb/data.lua")
         .eval()?;
-    lua.set_named_registry_value("duckdb_lua.data", prelude.clone())?;
+    lua.set_named_registry_value("luaduckdb.data", prelude.clone())?;
 
     let m = lua.create_table()?;
     m.set("_VERSION", env!("CARGO_PKG_VERSION"))?;

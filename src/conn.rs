@@ -467,7 +467,7 @@ impl QResult {
             return Ok(rows);
         }
         let headers = lua.create_sequence_from(self.names.iter().map(|s| s.as_str()))?;
-        let prelude: Table = lua.named_registry_value("duckdb_lua.data")?;
+        let prelude: Table = lua.named_registry_value("luaduckdb.data")?;
         let build: mlua::Function = prelude.get("build")?;
         build.call((rows, headers))
     }

@@ -41,14 +41,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
-name = "duckdb-lua"
-version = "0.1.0"
-dependencies = [
- "libloading",
- "mlua",
-]
-
-[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -83,6 +75,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "224399e74b87b5f3557511d98dff8b14089b3dadafcab6bb93eab67d3aace965"
 dependencies = [
  "scopeguard",
+]
+
+[[package]]
+name = "luaduckdb"
+version = "0.1.0"
+dependencies = [
+ "libloading",
+ "mlua",
 ]
 
 [[package]]

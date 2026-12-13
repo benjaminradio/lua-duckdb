@@ -1,4 +1,4 @@
-# duckdb-lua
+# luaduckdb
 
 A native Lua module (Rust, [mlua](https://github.com/mlua-rs/mlua)) that binds the
 [DuckDB](https://duckdb.org) C API. It does **not** compile DuckDB: it loads the official prebuilt
@@ -13,11 +13,12 @@ iterators) and adds one helper for the ecosystem it belongs to
 shared **data object**, and data objects can be loaded straight back into tables. Do the SQL parts
 in SQL and the rest in Lua.
 
-The package is `duckdb-lua`, the loadable module is `duckdb_lua` (so that a dropped-in DuckDB
-`duckdb.dll` never collides with it), and the repository is `lua-duckdb`.
+The package and the loadable module are both `luaduckdb` (`require("luaduckdb")`; Lua's `require`
+cannot take a hyphen); the repository is `lua-duckdb`. The module name also differs from DuckDB's own
+`duckdb.dll`, so a dropped-in engine never collides with it.
 
 ```lua
-local duckdb = require("duckdb_lua")
+local duckdb = require("luaduckdb")
 local db = duckdb.open("sales.duckdb")                       -- or duckdb.open() for in memory
 
 db:exec("create table if not exists sales(region varchar, amount double, day date)")
@@ -45,7 +46,7 @@ The library is searched, on the first `duckdb.open`, in this order:
 
 1. the path given to `duckdb.library(path)` (call it before the first `open`; returns the version),
 2. the `LUA_DUCKDB_LIB` environment variable (a file path),
-3. the directories of `package.cpath` (so: next to `duckdb_lua.so`),
+3. the directories of `package.cpath` (so: next to `luaduckdb.so`),
 4. the system loader's default (`libduckdb.so`, `duckdb.dll`).
 
 `duckdb.library_version()` returns the loaded engine's version string. If nothing is found the
@@ -58,11 +59,11 @@ Download a release archive for your Lua version, or build it (no DuckDB files ne
 ```sh
 cargo build --release                                          # Lua 5.4 (default)
 cargo build --release --no-default-features --features lua53   # lua51 … lua55
-cp target/release/libduckdb_lua.so duckdb_lua.so               # then: require("duckdb_lua")
+cp target/release/libluaduckdb.so luaduckdb.so               # then: require("luaduckdb")
 LUA_DUCKDB_LIB=/path/to/libduckdb.so lua tests/test.lua "./target/release/lib?.so"
 ```
 
-Release archives are named `duckdb-lua-lua5.X-<os>-<arch>` (Linux x64 and Windows x64; DuckDB
+Release archives are named `luaduckdb-lua5.X-<os>-<arch>` (Linux x64 and Windows x64; DuckDB
 publishes no 32-bit Windows library). `tests/fixtures/sample.duckdb` was produced by the Python
 `duckdb` package (`tests/make_fixture.py`).
 

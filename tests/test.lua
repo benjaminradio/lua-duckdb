@@ -3,7 +3,7 @@
 -- libduckdb is found through LUA_DUCKDB_LIB, next to the module, or the system loader.
 if arg[1] then package.cpath = arg[1] .. ";" .. package.cpath end
 local fixtures = arg[2] or "tests/fixtures"
-local duckdb = require("duckdb_lua")
+local duckdb = require("luaduckdb")
 
 local passed = 0
 local function eq(got, want, msg)

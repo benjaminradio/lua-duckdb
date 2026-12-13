@@ -1,5 +1,5 @@
 [package]
-name = "duckdb-lua"
+name = "luaduckdb"
 version = "0.1.0"
 edition = "2021"
 description = "DuckDB bindings for Lua / Lus: a native module that loads the prebuilt libduckdb C library at runtime"
@@ -7,7 +7,7 @@ license = "MIT"
 repository = "https://github.com/benjaminradio/lua-duckdb"
 
 [lib]
-name = "duckdb_lua"
+name = "luaduckdb"
 crate-type = ["cdylib"]
 
 [features]
