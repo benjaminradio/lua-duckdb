@@ -49,6 +49,14 @@ impl Conn {
             let mut c = self.con.get();
             unsafe { (self.api.duckdb_disconnect)(&mut c) };
             self.con.set(Handle::NULL);
+            // Release the database too, so its file lock is dropped (Windows refuses to
+            // reopen a file that is still open in the same process). Statements and appenders
+            // that are still alive keep DuckDB's instance, and so the lock, until they are
+            // closed or collected.
+            let mut d = self.db.replace(Handle::NULL);
+            if !d.is_null() {
+                unsafe { (self.api.duckdb_close)(&mut d) };
+            }
         }
     }
 }
@@ -56,10 +64,6 @@ impl Conn {
 impl Drop for Conn {
     fn drop(&mut self) {
         self.close();
-        let mut d = self.db.get();
-        if !d.is_null() {
-            unsafe { (self.api.duckdb_close)(&mut d) };
-        }
     }
 }
 

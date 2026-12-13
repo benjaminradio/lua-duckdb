@@ -88,7 +88,7 @@ options and settings are errors.
 | `db:appender(table [, { columns = {…} }])` | an **appender** |
 | `db:insert(table, data [, opts])` | bulk-appends Lua data to an existing table, returns the row count |
 | `db:register(name, data [, opts])` | creates or replaces a table from Lua data (types inferred), returns the row count |
-| `db:interrupt()`, `db:close()` | `close` is also run on garbage collection; using a closed database is an error |
+| `db:interrupt()`, `db:close()` | `close` is also run on garbage collection and releases the database file; using a closed database is an error. Close or drop statements and appenders too: while one is alive DuckDB keeps the file locked (matters on Windows) |
 
 `params` is an array for `?` placeholders (`{ 30, "Ada" }`; a hole such as `{ nil, 5 }` binds NULL,
 only trailing `nil`s cannot be expressed) or a table for `$name` placeholders
