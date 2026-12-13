@@ -118,11 +118,6 @@ jobs:
           # lua55.dll must be found by the module, so put it next to lua.exe on PATH.
           export PATH="$PWD/lua-5.5.0/src:$PATH"
           export LUA_DUCKDB_LIB="$PWD/duckdb-lib/duckdb.dll"
-          export RUST_BACKTRACE=full
-          export LUA_CPATH="./target/release/?.dll"
-          lua-5.5.0/src/lua.exe -e 'print("lua ok", _VERSION)'
-          lua-5.5.0/src/lua.exe -e 'local m = require("luaduckdb"); print("loaded", m._VERSION)'
-          lua-5.5.0/src/lua.exe -e 'local m = require("luaduckdb"); print("libver", m.library_version())'
           lua-5.5.0/src/lua.exe tests/test.lua "./target/release/?.dll"
 
   # The module has no build-time dependency on DuckDB, so this only checks that it compiles on

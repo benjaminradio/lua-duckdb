@@ -222,7 +222,9 @@ available; until then v1.4 (the LTS line) is the supported engine. The pinned ve
 ## Limitations (v0.1)
 
 * **Only libduckdb 1.4.1 has been run.** Other 1.x versions are untested; 2.x is expected to need code changes (above).
-* Tested on Lua 5.3 and 5.4 on Linux x64. Lua 5.1, 5.2 and 5.5, Windows (built by CI and the release workflow, never executed) and macOS and ARM (not built) are untested.
+* **Tested** (the full test script, run by CI on GitHub Actions or locally): Lua 5.5 on Linux x64 and on Windows x64, Lua 5.4 and 5.3 on Linux x64. The Windows run uses a Lua 5.5 built with MSVC (`lua55.dll` + `lua.exe`) and the official `duckdb.dll`; a MinGW- or otherwise-built Lua on Windows is untested.
+* **Built but never executed:** Lua 5.1 and 5.2 (all platforms) and the release archives' Windows builds for them. macOS and ARM are not built.
+* The release profile deliberately does not use `panic = "abort"`: with an MSVC-built Lua, Lua errors unwind through Rust frames and abort mode kills the process (found by the Windows 5.5 test run).
 * Results are fully materialised in memory; there is no streaming and no row-by-row cursor.
 * `insert` / `register` accept scalar values only (nil, boolean, number, string); nested tables are an error. Read them back as arrays and structs, but write them from SQL (`json`, `list_value`, …).
 * One connection per `open`; no extra connections, no user-defined functions, no Arrow interface, no `__close` metamethod (call `db:close()`).
